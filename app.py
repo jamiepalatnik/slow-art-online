@@ -46,7 +46,7 @@ def get_random_object():
     # Get data for object IDs from the American Wing that are paintings
     try:
         response = requests.get(
-            "https://collectionapi.metmuseum.org/public/collection/v1/search?departmentId=1&q=painting"
+            "https://collectionapi.metmuseum.org/public/collection/v1.1/search?departmentId=1&q=painting"
         )
         response.raise_for_status()
     except requests.HTTPError:
@@ -96,4 +96,4 @@ if __name__ == "__main__":
         main()
     else: 
         port = int(os.environ.get("PORT", 8080))
-        app.run(host="0.0.0.0", port=port, debug=True)
+        app.run(host="0.0.0.0", port=port, debug=False)
